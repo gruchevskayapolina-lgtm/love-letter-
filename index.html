@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Letter</title>
+  <style>
+    :root { --thread: #ff3b5c; --glow: rgba(255, 59, 92, 0.55); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(circle at top, #2a0912, #0d0407 70%);
+      color: #f7e6e9; font-family: system-ui, -apple-system, sans-serif; padding: 24px;
+    }
+    .wrap { width: min(440px, 100%); text-align: center; }
+    h1 { margin: 0 0 8px; font-weight: 600; letter-spacing: 0.03em; }
+    p.hint { margin: 0 0 24px; opacity: 0.8; font-style: italic; }
+    svg { width: 100%; height: 220px; touch-action: none; cursor: pointer; }
+    #thread {
+      fill: none; stroke: var(--thread); stroke-width: 3;
+      stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--glow));
+    }
+    #heart {
+      stroke: var(--thread); stroke-width: 2.4; fill: var(--thread);
+      fill-opacity: 0; transition: fill-opacity 1.2s ease, transform 0.6s ease;
+      transform-origin: center;
+    }
+    .letter {
+      display: none; margin-top: 16px; padding: 20px; border-radius: 16px;
+      background: rgba(255, 248, 240, 0.96); color: #2b1d1e; text-align: left;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); line-height: 1.55;
+    }
+    .open .letter { display: block; }
+    .open #heart { fill-opacity: 1; transform: scale(1.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <h1>Love Letter</h1>
+    <p class="hint">Потяни за нить или нажми на свиток</p>
+    <svg id="scene" viewBox="0 0 360 220">
+      <defs>
+        <linearGradient id="scrollGrad" x1="0" x2="1">
+          <stop offset="0%" stop-color="#c9a87c" />
+          <stop offset="50%" stop-color="#f3dec0" />
+          <stop offset="100%" stop-color="#b99364" />
+        </linearGradient>
+      </defs>
+      <rect x="40" y="76" width="280" height="28" rx="14" fill="url(#scrollGrad)" />
+      <path id="thread" d="M 180 90 C 195 145, 250 130, 290 190" />
+      <path id="heart" d="M180 62 C180 46, 156 46, 156 64 C156 80, 180 92, 180 102 C180 92, 204 80, 204 64 C204 46, 180 46, 180 62 Z" opacity="0" />
+    </svg>
+    <div class="letter">
+      <strong>Для тебя</strong>
+      <p>Замени этот текст на своё сообщение. Сделано и открыто по ссылке.</p>
+    </div>
+  </div>
+  <script>
+    const app = document.getElementById('app');
+    const scene = document.getElementById('scene');
+    const heart = document.getElementById('heart');
+    const thread = document.getElementById('thread');
+    let pulled = false;
+
+    function reveal() {
+      if (pulled) return;
+      pulled = true;
+      app.classList.add('open');
+      heart.setAttribute('opacity', '1');
+      thread.setAttribute('d', 'M 180 90 L 180 102');
+    }
+    scene.addEventListener('pointerdown', reveal);
+  </script>
+</body>
+</html>
